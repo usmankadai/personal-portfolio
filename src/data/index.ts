@@ -91,6 +91,27 @@ export const skills = [
 export const projects = [
   // — Personal projects —
   {
+    title: "Slip",
+    description:
+      "Review workspace for monthly Primavera P6 schedule updates on large construction programmes. Load two updates and Slip leads with the milestones that moved, then shows every change in a windowed grid and a hand-built canvas Gantt with the previous update as ghost bars, traces a slipped milestone back to the activities that drove it, compares DCMA 14-point health, and drafts an editable narrative where every claim links to its evidence. Handles 1 million activities in the browser: a 267MB file imports in under 4 seconds in Web Workers with no main-thread long tasks, and its critical path matches P6 to the minute on 142 public P6 exports. An AI assistant answers through tools and can only propose edits that a planner approves, passing all 30 of its evaluation cases. Comes with a design system written for coding agents, with custom lint rules and screenshot and axe tests on every story, 13 written design explorations and 30 decision records.",
+    tags: [
+      "React",
+      "TypeScript",
+      "Redux Toolkit",
+      "Web Workers",
+      "Canvas",
+      "Storybook",
+      "Anthropic API",
+      "Playwright",
+    ],
+    github: "https://github.com/usmankadai/slip",
+    live: "https://slip.usmankadai.dev/",
+    image: "/projects/slip.mp4",
+    gradient: "from-orange-600 via-red-700 to-stone-800",
+    featured: true,
+    type: "personal",
+  },
+  {
     title: "Parity",
     description:
       "Benefits comparison workspace for a Reward Director: a fictional company's package laid over the legal minimums in the UK, Ireland, Germany and the Netherlands, with a summary of every gap, live what-if editing, and per-company branding from config. 28 statutory figures researched from official government sources, each linked and dated. An AI assistant (Anthropic Claude, behind a serverless proxy) streams answers that cite only the data on screen, with stop, cancel and retry handled by Redux-Saga, and a scripted fallback if the AI is unavailable. Built to WCAG 2.2 AA with 170 unit and integration tests, 22 Playwright tests with axe, a strict Content Security Policy and 8 architecture decision records.",
