@@ -91,6 +91,26 @@ export const skills = [
 export const projects = [
   // — Personal projects —
   {
+    title: "Baton",
+    description:
+      "Multiplayer AI research rooms, built in response to Y Combinator's request for multiplayer AI. Ask a research question and an AI agent searches the web and writes a cited document while everyone in the room watches live. One person holds the driver's seat at a time: anyone can ask for it, and when it changes hands the agent writes a handoff note from what the room actually saw. The driver can redirect the agent mid-task, edit or reorder its sections, and export the result to PDF or Word, and anyone can replay the session from the start. An authoritative WebSocket room server keeps an append-only event log, and one pure function derives the room's state from it on the server and in every browser, which is what makes replay and late joining work. The agent can only cite pages its own searches returned, enforced on the server, and an origin allowlist with per-room and per-day caps guards spending.",
+    tags: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Node.js",
+      "WebSockets",
+      "Anthropic API",
+      "Zod",
+    ],
+    github: "https://github.com/usmankadai/baton",
+    live: "https://baton.usmankadai.dev/",
+    image: "/projects/baton.mp4",
+    gradient: "from-orange-500 via-amber-600 to-stone-800",
+    featured: true,
+    type: "personal",
+  },
+  {
     title: "Slip",
     description:
       "Review workspace for monthly Primavera P6 schedule updates on large construction programmes. Load two updates and Slip leads with the milestones that moved, then shows every change in a windowed grid and a hand-built canvas Gantt with the previous update as ghost bars, traces a slipped milestone back to the activities that drove it, compares DCMA 14-point health, and drafts an editable narrative where every claim links to its evidence. Handles 1 million activities in the browser: a 267MB file imports in under 4 seconds in Web Workers with no main-thread long tasks, and its critical path matches P6 to the minute on 142 public P6 exports. An AI assistant answers through tools and can only propose edits that a planner approves, passing all 30 of its evaluation cases. Comes with a design system written for coding agents, with custom lint rules and screenshot and axe tests on every story, 13 written design explorations and 30 decision records.",
