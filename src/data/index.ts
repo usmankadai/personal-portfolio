@@ -132,6 +132,27 @@ export const projects = [
     type: "personal",
   },
   {
+    title: "Pay by Bank",
+    description:
+      "Demo checkout where a customer buys one lamp and pays straight from their bank account, designed around what they see when a payment is slow, declined, cancelled, timed out or unknown. Every result says what happened to the money first, and the page never says a payment failed unless the server knows it did. A bank accepting a payment does not mean the money has moved, so it only shows as received once a separate settlement code confirms it. Pressing pay twice, refreshing, going back or opening two tabs still makes one payment, and the price is always set on the server. The shop has its own side: a list showing which orders are safe to ship, and each payment's history beside a live view of what the customer sees. Runs in demo mode with made-up banks, where you choose the outcome, with an integration for Yapily's open banking sandbox built behind the same interface and tested against a stand-in. Every screen is in Storybook in light and dark, with accessibility checks in both themes.",
+    tags: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Sass",
+      "PostgreSQL",
+      "Zod",
+      "Storybook",
+      "Playwright",
+    ],
+    github: "https://github.com/usmankadai/pay-by-bank",
+    live: "https://pay-by-bank.usmankadai.dev/",
+    image: "/projects/pay-by-bank.mp4",
+    gradient: "from-blue-900 via-slate-800 to-amber-700",
+    featured: true,
+    type: "personal",
+  },
+  {
     title: "Parity",
     description:
       "Benefits comparison workspace for a Reward Director: a fictional company's package laid over the legal minimums in the UK, Ireland, Germany and the Netherlands, with a summary of every gap, live what-if editing, and per-company branding from config. 28 statutory figures researched from official government sources, each linked and dated. An AI assistant (Anthropic Claude, behind a serverless proxy) streams answers that cite only the data on screen, with stop, cancel and retry handled by Redux-Saga, and a scripted fallback if the AI is unavailable. Built to WCAG 2.2 AA with 170 unit and integration tests, 22 Playwright tests with axe, a strict Content Security Policy and 8 architecture decision records.",
