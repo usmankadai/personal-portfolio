@@ -81,64 +81,67 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.95, y: 20 }}
         transition={{ duration: 0.25, ease: "easeOut" }}
-        className="relative z-10 w-full max-w-lg bg-[#111827] border border-white/10 rounded-3xl overflow-hidden shadow-2xl"
+        className="relative z-10 w-full max-w-lg max-h-full flex flex-col bg-[#111827] border border-white/10 rounded-3xl overflow-hidden shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="relative h-52 shrink-0">
-          {project.image ? (
-            <ProjectMedia src={project.image} alt={project.title} />
-          ) : (
-            <AnimatedPlaceholder gradient={project.gradient} />
-          )}
-          <div className="absolute inset-0 bg-linear-to-t from-[#111827] via-transparent to-transparent" />
-        </div>
-        <div className="p-6 pt-4">
-          <button
-            onClick={onClose}
-            className="absolute top-4 right-4 w-8 h-8 rounded-full bg-black/50 backdrop-blur-sm border border-white/10 flex items-center justify-center text-gray-400 hover:text-white transition-colors"
-            aria-label="Close"
-          >
-            <X size={15} />
-          </button>
-          <h3 className="text-xl font-black text-white mb-3 leading-snug pr-8">
-            {project.title}
-          </h3>
-          <p className="text-gray-400 text-sm leading-relaxed mb-5">
-            {project.description}
-          </p>
-          <div className="flex flex-wrap gap-2 mb-6">
-            {project.tags.map((tag) => (
-              <span
-                key={tag}
-                className="px-2.5 py-1 rounded-lg bg-[#1f2937] text-gray-400 text-xs font-medium border border-white/5"
-              >
-                {tag}
-              </span>
-            ))}
+        {/* Outside the scrolling area, so it stays in reach however long the description is */}
+        <button
+          onClick={onClose}
+          className="absolute z-10 top-4 right-4 w-8 h-8 rounded-full bg-black/50 backdrop-blur-sm border border-white/10 flex items-center justify-center text-gray-400 hover:text-white transition-colors"
+          aria-label="Close"
+        >
+          <X size={15} />
+        </button>
+        <div className="overflow-y-auto overscroll-contain">
+          <div className="relative h-52 shrink-0">
+            {project.image ? (
+              <ProjectMedia src={project.image} alt={project.title} />
+            ) : (
+              <AnimatedPlaceholder gradient={project.gradient} />
+            )}
+            <div className="absolute inset-0 bg-linear-to-t from-[#111827] via-transparent to-transparent" />
           </div>
-          <div className="flex gap-3">
-            {project.github !== "#" && (
-              <a
-                href={project.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-white text-sm font-semibold transition-all"
-              >
-                <GithubIcon size={15} />
-                Source
-              </a>
-            )}
-            {project.live !== "#" && (
-              <a
-                href={project.live}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold transition-all"
-              >
-                <ExternalLink size={15} />
-                Live Site
-              </a>
-            )}
+          <div className="p-6 pt-4">
+            <h3 className="text-xl font-black text-white mb-3 leading-snug pr-8">
+              {project.title}
+            </h3>
+            <p className="text-gray-400 text-sm leading-relaxed mb-5">
+              {project.description}
+            </p>
+            <div className="flex flex-wrap gap-2 mb-6">
+              {project.tags.map((tag) => (
+                <span
+                  key={tag}
+                  className="px-2.5 py-1 rounded-lg bg-[#1f2937] text-gray-400 text-xs font-medium border border-white/5"
+                >
+                  {tag}
+                </span>
+              ))}
+            </div>
+            <div className="flex gap-3">
+              {project.github !== "#" && (
+                <a
+                  href={project.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-white text-sm font-semibold transition-all"
+                >
+                  <GithubIcon size={15} />
+                  Source
+                </a>
+              )}
+              {project.live !== "#" && (
+                <a
+                  href={project.live}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold transition-all"
+                >
+                  <ExternalLink size={15} />
+                  Live Site
+                </a>
+              )}
+            </div>
           </div>
         </div>
       </motion.div>
