@@ -62,6 +62,7 @@ export const skills = [
   { name: "Apollo Server", icon: "🧭", category: "API", row: 3 },
   { name: "Yapily API (Open Banking)", icon: "🏦", category: "API", row: 3 },
   { name: "Python", icon: "🐍", category: "Language", row: 3 },
+  { name: "Django", icon: "🎸", category: "Backend", row: 3 },
   { name: "SQL", icon: "🗄️", category: "Database", row: 3 },
   { name: "PostgreSQL", icon: "🐘", category: "Database", row: 3 },
   { name: "MongoDB", icon: "🍃", category: "Database", row: 3 },
