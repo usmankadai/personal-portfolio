@@ -60,6 +60,7 @@ export const skills = [
   { name: "Node.js", icon: "🟢", category: "Backend", row: 3 },
   { name: "Express.js", icon: "⚡", category: "Backend", row: 3 },
   { name: "Apollo Server", icon: "🧭", category: "API", row: 3 },
+  { name: "Yapily API (Open Banking)", icon: "🏦", category: "API", row: 3 },
   { name: "Python", icon: "🐍", category: "Language", row: 3 },
   { name: "SQL", icon: "🗄️", category: "Database", row: 3 },
   { name: "PostgreSQL", icon: "🐘", category: "Database", row: 3 },
@@ -134,11 +135,12 @@ export const projects = [
   {
     title: "Pay by Bank",
     description:
-      "Demo checkout where a customer buys one lamp and pays straight from their bank account, designed around what they see when a payment is slow, declined, cancelled, timed out or unknown. Every result says what happened to the money first, and the page never says a payment failed unless the server knows it did. A bank accepting a payment does not mean the money has moved, so it only shows as received once a separate settlement code confirms it. Pressing pay twice, refreshing, going back or opening two tabs still makes one payment, and the price is always set on the server. The shop has its own side: a list showing which orders are safe to ship, and each payment's history beside a live view of what the customer sees. Runs in demo mode with made-up banks, where you choose the outcome, with an integration for Yapily's open banking sandbox built behind the same interface and tested against a stand-in. Every screen is in Storybook in light and dark, with accessibility checks in both themes.",
+      "Open banking demo checkout with a Yapily API integration, where a customer buys one lamp and pays straight from their bank account. It is designed around what they see when a payment is slow, declined, cancelled, timed out or unknown. Every result says what happened to the money first, and the page never says a payment failed unless the server knows it did. A bank accepting a payment does not mean the money has moved, so it only shows as received once a separate settlement code confirms it. Pressing pay twice, refreshing, going back or opening two tabs still makes one payment, and the price is always set on the server. The shop has its own side: a list showing which orders are safe to ship, and each payment's history beside a live view of what the customer sees. It has two modes behind one interface. The live site runs in demo mode, with made-up banks where you choose the outcome. Sandbox mode uses the Yapily API to list banks, authorise a payment, send it and check its status. It connects to Yapily's sandbox and lists its test bank, and the payment steps are tested against a stand-in while I wait for Yapily to enable direct payments. Every screen is in Storybook in light and dark, with accessibility checks in both themes.",
     tags: [
       "Next.js",
       "React",
       "TypeScript",
+      "Yapily API",
       "Sass",
       "PostgreSQL",
       "Zod",
